@@ -23,3 +23,6 @@ Python standard library, SQLite, plain HTML, CSS and JavaScript.
 Screen recording: TODO add link
 
 Run tests: python3 test_app.py
+
+Live demo: https://money-dashboard-0aoi.onrender.com
+(Free hosting: first load can take a minute; category changes reset.)
