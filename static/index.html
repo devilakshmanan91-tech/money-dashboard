@@ -16,10 +16,14 @@ button{cursor:pointer}.dark{background:var(--ink);color:var(--bg)}
 .cat{display:block;width:100%;border:0;background:none;padding:4px 0;text-align:left}.cat span{float:right}.cat i{display:block;height:6px;border-radius:6px;background:var(--violet)}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:640px}td,th{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.n{text-align:right;font-variant-numeric:tabular-nums}
 @media(max-width:850px){main{padding:16px}.grid{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}.big{font-size:28px}}
+select,input{min-width:0;max-width:100%}.m{min-width:0}
+@media(max-width:600px){#months{gap:2px}.m{font-size:10px}.cols{gap:1px}.card{padding:16px;border-radius:18px}
+table,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0;text-align:left;overflow-wrap:anywhere}
+.in:not(:empty)::before{content:'In '}.out:not(:empty)::before{content:'Out '}.bar>select,.bar>input{flex:1 1 140px}}
 </style>
 <main><header><div><h1>Money dashboard</h1><div class="mute" id="loaded">Loading</div></div>
 <div class="bar"><select id="account" aria-label="Account"><option value="">All accounts<option>Bank<option>Card</select>
-<input type="month" id="from" aria-label="From month" value="2025-12"><input type="month" id="to" aria-label="To month" value="2026-11"><button class="dark" id="reload">Reload</button></div></header>
+<select id="from" aria-label="From month"></select><select id="to" aria-label="To month"></select><button class="dark" id="reload">Reload</button></div></header>
 <div class="grid" id="totals"></div>
 <div class="grid"><section class="card wide"><h2>Income and expenses by month</h2><div class="mute">Solid is income, pale is expenses. Select a month to see its transactions.</div><div id="months"></div></section>
 <section class="card"><h2>Expenses by category</h2><div id="cats"></div></section></div>
@@ -31,6 +35,8 @@ const $=id=>document.getElementById(id),money=p=>(p/100).toLocaleString('en-IN',
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const label=m=>new Date(m+'-15').toLocaleString('en',{month:'short',year:'2-digit'});
 let page=1,all=[],ticket=0;
+const months=[...Array(12)].map((_,i)=>new Date(Date.UTC(2025,11+i,15)).toISOString().slice(0,7));
+for(const id of ['from','to']){$(id).innerHTML=months.map(m=>`<option value="${m}">${id} ${label(m)}</option>`).join('');$(id).value=months[id=='from'?0:11];}
 async function api(path,body){const r=await fetch(path,body&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error(r.status);return r.json()}
 const base=()=>({account:$('account').value,from:$('from').value,to:$('to').value});
 async function summary(){
@@ -48,7 +54,7 @@ async function summary(){
 async function table(){
  const q={...base(),category:$('category').value,search:$('search').value,page},m=$('month').value,mine=++ticket;if(m)q.from=q.to=m;
  const d=await api('/api/transactions?'+new URLSearchParams(q));if(mine!=ticket)return;
- $('rows').innerHTML=d.rows.map(r=>`<tr><td>${r.date}<td>${esc(r.description)}<td>${r.account}<td><select data-id="${r.id}" aria-label="Category">${all.map(c=>`<option ${c==r.category?'selected':''}>${c}</option>`).join('')}</select><td class="n">${r.amount>0?money(r.amount):''}<td class="n">${r.amount<0?money(-r.amount):''}`).join('')||'<tr><td colspan="6">No transactions match. Change a filter.';
+ $('rows').innerHTML=d.rows.map(r=>`<tr><td>${r.date}<td class="d">${esc(r.description)}<td>${r.account}<td><select data-id="${r.id}" aria-label="Category">${all.map(c=>`<option ${c==r.category?'selected':''}>${c}</option>`).join('')}</select><td class="n in">${r.amount>0?money(r.amount):''}<td class="n out">${r.amount<0?money(-r.amount):''}`).join('')||'<tr><td colspan="6">No transactions match. Change a filter.';
  const pages=Math.max(1,Math.ceil(d.total/50));$('count').textContent=`${d.total} transactions, page ${page} of ${pages}`;$('prev').disabled=page<2;$('next').disabled=page>=pages;
 }
 const fail=()=>$('loaded').textContent='Could not reach the server. Check that app.py is running.';

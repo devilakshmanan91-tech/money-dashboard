@@ -1,9 +1,23 @@
 # Money dashboard
 
-Needs Python 3.8+. No packages to install. From a clean clone:
+Income and expenses from a made-up bank account and credit card.
+
+## Run
+Needs Python 3.8+. Nothing to install and no build step. From a clean clone:
 
     python3 app.py
 
-Open http://localhost:8000 (another port: `python3 app.py 8001`). On Windows use `py app.py`.
+Open http://localhost:8000. Stop with Control + C. For development, edit and restart.
+
+## Features
+Totals, monthly and category charts, period and account filters, search, pages, category correction that stays, reload without duplicates, phone layout.
+
+## Stack
+Python standard library, SQLite, plain HTML, CSS and JavaScript.
+
+## Structure
+- `app.py`: import, categories, API
+- `static/index.html`: dashboard
+- `data/`: the two made-up files
 
 Screen recording: TODO add link
