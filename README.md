@@ -26,3 +26,6 @@ Run tests: python3 test_app.py
 
 Live demo: https://money-dashboard-0aoi.onrender.com
 (Free hosting: first load can take a minute; category changes reset.)
+
+Live demo: https://money-dashboard-0aoi.onrender.com
+(Free hosting: first load can take a minute; category changes reset.)
