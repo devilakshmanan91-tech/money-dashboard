@@ -20,7 +20,7 @@ Python standard library, SQLite, plain HTML, CSS and JavaScript.
 - `static/index.html`: dashboard
 - `data/`: the two made-up files
 
-Screen recording: TODO add link
+Screen recording: https://we.tl/t-kM2YLWo3Od5o5OrC
 
 Run tests: python3 test_app.py
 
