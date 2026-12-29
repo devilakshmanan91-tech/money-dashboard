@@ -6,12 +6,12 @@ ROOT=Path(__file__).parent
 CATS="Income Rent Groceries,Eating_out Shopping Transport Travel Bills Subscriptions Entertainment Health Education People Cash Wallet Fees Other Investments Transfers".replace(","," ").split()
 CATS=[c.replace("_"," ") for c in CATS]
 SKIP=("Investments","Transfers")  # money moved, not spent
-RULES=[("SALARY|INTERESTCREDIT","Income"),("CREDITCARD|OWNAC|PAYMENTRECEIVED","Transfers"),
+RULES=[("SALARY|BONUS|INTERESTCREDIT","Income"),("CREDITCARD|OWNAC|PAYMENTRECEIVED","Transfers"),
 ("MUTUALFUND","Investments"),("LANDLORD","Rent"),("PAYZIP","Wallet"),("ATM","Cash"),("CHARGES|FEE","Fees"),
 ("DAILYBASKET|FRESHMART","Groceries"),("TEAPOINT|GREENBOWL|SPICEGARDEN|PIZZA|BREWROOM","Eating out"),
 ("QUICKCAB|METRORAIL|FUEL","Transport"),("SKYWAYS|STAYINN","Travel"),("HOMEKART|STYLESTREET|GADGET|FLORIST","Shopping"),
-("STREAMFLIX|TUNEBOX|CLOUDBOX","Subscriptions"),("BROADBAND|POWER|WATER|TALKMOBILE","Bills"),("CINEPLEX","Entertainment"),
-("PHARMACY|CLINIC","Health"),("BOOKHOUSE|LEARNHUB","Education"),("COLLEAGUE|FRIEND|COUSIN","People")]
+("STREAMFLIX|TUNEBOX|CLOUDBOX","Subscriptions"),("BROADBAND|POWER|WATER|TALKMOBILE|INSURANCE","Bills"),("CINEPLEX","Entertainment"),
+("PHARMACY|CLINIC|GYM","Health"),("BOOKHOUSE|LEARNHUB","Education"),("COLLEAGUE|FRIEND|COUSIN","People")]
 LABELS={"FOOD_AND_DRINK":"Eating out","GROCERY":"Groceries","FUEL":"Transport"}
 def categorise(desc,label=None):
     key=re.sub(r"[^A-Z]","",desc.upper())
@@ -42,7 +42,7 @@ def read_files():
         cat="Transfers" if t["type"]=="payment" else categorise(t["merchant"],t.get("label"))
         yield "c:"+t["id"],t["posted_at"][:10],t["merchant"],"Card",-t["amount_minor"],cat
 def load():
-    with db() as c: c.executemany("INSERT OR IGNORE INTO tx VALUES(?,?,?,?,?,?)",read_files())
+    with db() as c: c.executemany("INSERT OR REPLACE INTO tx VALUES(?,?,?,?,?,?)",read_files())
 def where(q):
     sql,args=["1"],[]
     for name,clause in (("from","substr(date,1,7)>=?"),("to","substr(date,1,7)<=?"),("account","account=?")):
