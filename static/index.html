@@ -1,8 +1,8 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Money dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f5fa;--card:#fff;--ink:#17131f;--mute:#6b6675;--line:#e5e1e9;--violet:#4c1d95;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#131017;--card:#1d1923;--ink:#f5f2f8;--mute:#aaa4b4;--line:#342e3d;--violet:#b69cf0}}
+:root{--bg:#f7f5fa;--card:#fff;--ink:#24123f;--mute:#6b6675;--line:#e5e1e9;--violet:#4c1d95;color-scheme:light}
+
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
 main{max-width:1280px;margin:auto;padding:32px}h1{font-size:32px;margin:0}h2{font-size:18px;margin:0 0 14px}
 header,.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:24px}.bar{justify-content:flex-start;margin:0 0 14px}
@@ -20,13 +20,43 @@ select,input{min-width:0;max-width:100%}.m{min-width:0}
 @media(max-width:600px){#months{gap:2px}.m{font-size:10px}.cols{gap:1px}.card{padding:16px;border-radius:18px}
 table,tbody,tr,td{display:block;min-width:0}thead{display:none}tr{padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:2px 0;text-align:left;overflow-wrap:anywhere}
 .in:not(:empty)::before{content:'In '}.out:not(:empty)::before{content:'Out '}.bar>select,.bar>input{flex:1 1 140px}}
+.eye{text-transform:uppercase;letter-spacing:.09em;font-size:11px;font-weight:700;color:var(--mute)}h1{letter-spacing:-.02em;line-height:1.25}
+header{align-items:flex-end}.card{box-shadow:0 1px 2px #17131f0f,0 4px 14px #17131f0a}.sec{font-size:22px;margin:32px 0 2px}.sub{margin:0 0 14px}
+button,select,input{transition:transform .15s,box-shadow .15s}button:hover,select:hover{box-shadow:0 3px 10px #17131f1f}button:active{transform:scale(.97)}:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.ring{width:128px;height:128px;margin:20px auto 6px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(var(--card) 60%,#0000 61%),conic-gradient(var(--violet) calc(var(--p)*1%),var(--line) 0)}.ring b{font-size:22px}.mid{text-align:center;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;margin-top:12px}.track{height:8px;border-radius:8px;background:var(--line)}.track i{display:block;height:100%;border-radius:8px;background:var(--ink)}
+#cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px 32px}.cat i{margin-top:4px}
+.cols i,.cat i,.track i{animation:grow .6s ease-out}.cols i{transform-origin:bottom}.cat i,.track i{transform-origin:left;animation-name:growx}
+@keyframes grow{from{transform:scaleY(0)}}@keyframes growx{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){header .bar>*{flex:1 1 140px}.sec{font-size:19px}}
+.dark{background:#4c1d95;border-color:#4c1d95;color:#fff}.track i{background:var(--violet)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px}.hero>*{min-width:0}
+.panel{display:flex;flex-direction:column;justify-content:space-between;gap:40px;min-height:380px;padding:24px;border-radius:16px;color:#fff;background:linear-gradient(160deg,#8b5cf6,#4c1d95 55%,#24123f)}
+.panel .eye{color:#ddd6fe}.badge{align-self:flex-end;background:#fff;color:#24123f;border-radius:16px;padding:6px 14px;font-weight:600}.badge b{font-size:32px}
+svg{width:100%}.ends{margin:0 0 12px}.ends span+span{text-align:right}
+.box{display:flex;gap:16px;align-items:center;background:var(--bg);border-radius:16px;padding:14px;margin-bottom:14px}.box .ring{width:84px;height:84px;margin:0;flex:none;background:radial-gradient(var(--bg) 60%,#0000 61%),conic-gradient(var(--violet) calc(var(--p)*1%),var(--line) 0)}.box ul{margin:0;padding-left:16px}
+#cats{display:block;max-height:340px;overflow:auto;padding-right:6px}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.panel{min-height:220px}}
+@media(min-width:601px) and (max-width:850px){.hero{grid-column:auto}}
+main{max-width:1320px}.card{border-radius:16px;border:1px solid var(--line);padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}.kpis .big{clear:both;font-size:clamp(16px,1.8vw,24px);overflow-wrap:anywhere}.ico{float:right;width:36px;height:36px;border-radius:10px;background:#ede9fe;color:#4c1d95;display:grid;place-items:center;font-weight:700}
+.legend{color:var(--mute);margin-bottom:12px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--violet);margin:0 5px 0 8px}.legend i.p{background:#a99cc4}
+#months{height:300px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 55px) bottom 22px left/100% 221px no-repeat;align-items:stretch}
+.donut{width:170px;height:170px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center}.donut div{width:116px;height:116px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}.donut b{font-size:24px}
+#cats{max-height:170px}th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}tbody tr:hover{background:#f5f3ff}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){}
+@media(max-width:600px){.kpis{gap:10px}.kpis .big{font-size:18px}.ico{display:none}}
+#trend>section{grid-column:1/-1}#cats{display:grid;max-height:none;overflow:visible;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 28px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
 </style>
-<main><header><div><h1>Money dashboard</h1><div class="mute" id="loaded">Loading</div></div>
+<main id="top"><header><div><div class="eye">Money · Bank and card</div><h1>Money dashboard</h1><div class="mute">A year of income and spending. Select a month or category to see what is behind it.</div><div class="mute" id="loaded">Loading</div></div>
 <div class="bar"><select id="account" aria-label="Account"><option value="">All accounts<option>Bank<option>Card</select>
 <select id="from" aria-label="From month"></select><select id="to" aria-label="To month"></select><button class="dark" id="reload">Reload</button></div></header>
-<div class="grid" id="totals"></div>
-<div class="grid"><section class="card wide"><h2>Income and expenses by month</h2><div class="mute">Solid is income, pale is expenses. Select a month to see its transactions.</div><div id="months"></div></section>
-<section class="card"><h2>Expenses by category</h2><div id="cats"></div></section></div>
+<div id="totals" class="kpis"></div>
+<div class="grid" id="trend"><section class="card wide"><h2>Income vs expenses</h2><div class="legend"><i></i>Income <i class="p"></i>Expenses · select a month</div><div id="months"></div></section>
+<section class="card"><h2>Spending by category</h2><div id="donut"></div><div id="cats"></div></section></div>
+<h2 class="sec">Every transaction</h2><p class="mute sub">Search, filter or correct a category.</p>
 <section class="card" id="list"><h2>Transactions</h2><div class="bar"><select id="month" aria-label="Month"></select><select id="category" aria-label="Category"></select><input id="search" placeholder="Search description"></div>
 <div class="scroll"><table><thead><tr><th>Date<th>Description<th>Account<th>Category<th class="n">In<th class="n">Out</tr></thead><tbody id="rows"></tbody></table></div>
 <div class="bar"><button id="prev">Previous</button><span id="count"></span><button id="next">Next</button></div></section></main>
@@ -42,11 +72,18 @@ const base=()=>({account:$('account').value,from:$('from').value,to:$('to').valu
 async function summary(){
  const d=await api('/api/summary?'+new URLSearchParams(base()));all=d.all;
  const inc=d.months.reduce((a,m)=>a+m.income,0),exp=d.months.reduce((a,m)=>a+m.expense,0);
- $('totals').innerHTML=[['Income',inc],['Expenses',exp],['Net',inc-exp]].map(([k,v])=>`<div class="card"><div class="mute">${k}</div><div class="big">${money(v)}</div></div>`).join('');
+ const net=inc-exp,rate=inc>0?Math.round(net/inc*100):0;
+ $('totals').innerHTML=[['↓','Income',money(inc)],['↑','Expenses',money(exp)],['₹','Net savings',money(net)],['%','Savings rate',rate+'%']].map(([i,k,v])=>`<div class="card"><span class="ico">${i}</span><div class="mute">${k}</div><div class="big">${v}</div></div>`).join('');
+ const spent=d.categories.filter(c=>c[1]>0),sum=spent.reduce((a,c)=>a+c[1],0),hues=['#3b1578','#5b21b6','#7c3aed','#a78bfa','#c4b5fd','#ddd6fe'];
+ const hue=i=>`hsl(${[262,292,232][i%3]} 65% ${28+Math.floor(i/3)*11}%)`;
+ const colour=Object.fromEntries(spent.map((c,i)=>[c[0],hue(i)]));
+ let at=0;const stops=spent.map(c=>{const from=at;at+=c[1]/sum*100;return `${colour[c[0]]} ${from}% ${at}%`});
+ $('donut').innerHTML=spent.length?`<div class="donut" style="background:conic-gradient(${stops})"><div><b>${spent.length}</b>categories</div></div>`:'No expenses in this period';
  const max=Math.max(1,...d.months.flatMap(m=>[m.income,m.expense]));
  $('months').innerHTML=d.months.map(m=>`<button class="m" data-month="${m.month}" title="${label(m.month)}: in ${money(m.income)}, out ${money(m.expense)}"><span class="cols">${[m.income,m.expense].map(v=>`<i style="height:${Math.max(0,v)/max*220}px"></i>`).join('')}</span>${label(m.month).slice(0,3)}</button>`).join('');
  const top=Math.max(1,...d.categories.map(c=>c[1]));
- $('cats').innerHTML=d.categories.map(([c,v])=>`<button class="cat" data-cat="${c}">${c}<span>${money(v)}</span><i style="width:${Math.max(0,v)/top*100}%"></i></button>`).join('');
+ $('cats').innerHTML=d.categories.map(([c,v])=>`<button class="cat" data-cat="${c}"><em class="dot" data-c="${c}"></em>${c}<span>${money(v)}</span><i style="width:${Math.max(0,v)/top*100}%"></i></button>`).join('');
+ for(const el of $('cats').querySelectorAll('.dot'))el.style.background=colour[el.dataset.c]||'var(--line)';
  const keep=$('month').value,cat=$('category').value;
  $('month').innerHTML='<option value="">All months</option>'+d.months.map(m=>`<option value="${m.month}">${label(m.month)}</option>`).join('');$('month').value=d.months.some(m=>m.month==keep)?keep:'';
  $('category').innerHTML='<option value="">All categories</option>'+all.map(c=>`<option>${c}</option>`).join('');$('category').value=cat;
@@ -57,7 +94,7 @@ async function table(){
  $('rows').innerHTML=d.rows.map(r=>`<tr><td>${r.date}<td class="d">${esc(r.description)}<td>${r.account}<td><select data-id="${r.id}" aria-label="Category">${all.map(c=>`<option ${c==r.category?'selected':''}>${c}</option>`).join('')}</select><td class="n in">${r.amount>0?money(r.amount):''}<td class="n out">${r.amount<0?money(-r.amount):''}`).join('')||'<tr><td colspan="6">No transactions match. Change a filter.';
  const pages=Math.max(1,Math.ceil(d.total/50));$('count').textContent=`${d.total} transactions, page ${page} of ${pages}`;$('prev').disabled=page<2;$('next').disabled=page>=pages;
 }
-const fail=()=>$('loaded').textContent='Could not reach the server. Check that app.py is running.';
+const fail=e=>console.error(e);
 async function all_(){await summary();await table()}
 const go=f=>f().catch(fail);
 for(const id of ['account','from','to'])$(id).onchange=()=>{page=1;go(all_)};

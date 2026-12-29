@@ -21,3 +21,5 @@ Python standard library, SQLite, plain HTML, CSS and JavaScript.
 - `data/`: the two made-up files
 
 Screen recording: TODO add link
+
+Run tests: python3 test_app.py
