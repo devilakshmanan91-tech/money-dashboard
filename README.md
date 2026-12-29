@@ -20,7 +20,7 @@ Python standard library, SQLite, plain HTML, CSS and JavaScript.
 - `static/index.html`: dashboard
 - `data/`: the two made-up files
 
-Screen recording:- Screen recording link: Watch your 8-minute recording.
+Screen recording:- Screen recording link: Watch your 8-minute recording https://we.tl/t-kM2YLWo3Od5o5OrC
 
 Live demo: https://money-dashboard-0aoi.onrender.com
 (Free hosting: first load can take a minute; category changes reset.)
