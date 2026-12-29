@@ -1,4 +1,4 @@
-import csv,hashlib,json,re,sqlite3,sys
+import os,csv,hashlib,json,re,sqlite3,sys
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse,parse_qs
@@ -86,6 +86,6 @@ class H(BaseHTTPRequestHandler):
         else: return self.send({"error":"bad request"},code=400)
         self.send({"ok":True})
 if __name__=="__main__":
-    load(); port=int(sys.argv[1]) if len(sys.argv)>1 else 8000
+    load(); port=int(sys.argv[1]) if len(sys.argv)>1 else int(os.environ.get("PORT",8000))
     print(f"Open http://localhost:{port}",flush=True)
-    ThreadingHTTPServer(("127.0.0.1",port),H).serve_forever()
+    ThreadingHTTPServer(("0.0.0.0" if "PORT" in os.environ else "127.0.0.1",port),H).serve_forever()
